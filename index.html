@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agence Immobilière Banfora · Location & Vente</title>
+    <meta name="description" content="Agence immobilière à Banfora spécialisée dans la location de maisons et la vente de parcelles. Service professionnel, confiance et transparence." />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================
+           ROOT VARIABLES & RESET
+           ============================================ */
+        :root {
+            --primary: #1a4b6a;
+            --primary-dark: #0d344b;
+            --primary-light: #e8f0f8;
+            --secondary: #2d2a24;
+            --gold: #d4a843;
+            --green-burkina: #009a44;
+            --red-burkina: #ef2b2d;
+            --yellow-burkina: #f5b342;
+            --text-dark: #1e2b3c;
+            --text-muted: #5a6a7a;
+            --bg-cream: #f7fafc;
+            --white: #ffffff;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 12px 48px rgba(26, 75, 106, 0.18);
+            --radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ============================================
+           WHATSAPP FLOATING BUTTON AVEC RENSEIGNEMENTS
+           ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .whatsapp-bubble {
+            background: var(--white);
+            padding: 14px 20px;
+            border-radius: 20px 16px 20px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+            border: 1px solid #e6edf4;
+            max-width: 260px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            backdrop-filter: blur(2px);
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .whatsapp-bubble i {
+            color: #25D366;
+            margin-right: 6px;
+        }
+
+        .whatsapp-bubble strong {
+            display: block;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+
+        .whatsapp-bubble .small-note {
+            font-size: 0.7rem;
+            opacity: 0.65;
+            margin-top: 6px;
+            border-top: 1px dashed #d6e2ee;
+            padding-top: 6px;
+        }
+
+        .whatsapp-icon-btn {
+            background: #25d366;
+            color: #fff;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45);
+            transition: var(--transition);
+            border: 3px solid white;
+            animation: pulse-whatsapp 2.5s infinite;
+        }
+
+        .whatsapp-icon-btn:hover {
+            transform: scale(1.10) rotate(-4deg);
+            background: #1ebd5b;
+        }
+
+        @keyframes pulse-whatsapp {
+            0%, 100% { box-shadow: 0 6px 28px rgba(37, 211, 102, 0.45); }
+            50% { box-shadow: 0 6px 48px rgba(37, 211, 102, 0.70); }
+        }
+
+        /* ============================================
+           HEADER / NAVIGATION
+           ============================================ */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo .flag-dots {
+            display: inline-flex;
+            gap: 3px;
+            margin-left: 4px;
+        }
+
+        .logo .flag-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .logo .flag-dots .dot-red { background: var(--red-burkina); }
+        .logo .flag-dots .dot-yellow { background: var(--yellow-burkina); }
+        .logo .flag-dots .dot-green { background: var(--green-burkina); }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav-cta {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-nav-cta::after {
+            display: none;
+        }
+
+        .btn-nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 75, 106, 0.35);
+            color: #fff !important;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            padding: 50px 0 40px;
+            background: linear-gradient(145deg, var(--primary-light) 0%, #eef4f9 100%);
+            border-radius: 0 0 50px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(26, 75, 106, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 100%;
+            height: 8px;
+            background: var(--primary);
+            opacity: 0.2;
+            border-radius: 4px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 500px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            margin-bottom: 28px;
+        }
+
+        .hero-features li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .hero-features li i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--primary);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 28px rgba(26, 75, 106, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(26, 75, 106, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--secondary);
+            padding: 16px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 2px solid #dce3ea;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10);
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+
+        .hero-image .floating-badge {
+            position: absolute;
+            bottom: -16px;
+            right: -16px;
+            background: var(--white);
+            padding: 14px 22px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .hero-image .floating-badge i {
+            color: var(--gold);
+            font-size: 1.6rem;
+        }
+
+        /* ============================================
+           STATS
+           ============================================ */
+        .stats-section {
+            padding: 30px 0;
+            background: var(--white);
+            border-bottom: 1px solid #f0ebe5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ============================================
+           SECTION GENERIC
+           ============================================ */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-dark {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .section-dark .section-sub {
+            color: #d6cfc7;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-title .highlight {
+            color: var(--primary);
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto 48px;
+            font-size: 1.1rem;
+        }
+
+        /* ============================================
+           PROPERTIES GRID
+           ============================================ */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px 22px 26px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #edf2f8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .property-card .icon-big {
+            background: var(--primary-light);
+            width: 72px;
+            height: 72px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .property-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .property-card .location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .property-card .price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .property-card .price small {
+            font-weight: 400;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .property-card .type-badge {
+            margin-top: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            background: var(--primary-light);
+            align-self: flex-start;
+            padding: 4px 16px;
+            border-radius: 60px;
+        }
+
+        .property-card .btn-detail {
+            margin-top: 18px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        .property-card .btn-detail:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        /* ============================================
+           SERVICE TAGS
+           ============================================ */
+        .service-tag {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            margin-bottom: 28px;
+            align-items: baseline;
+            justify-content: center;
+        }
+
+        .service-tag span {
+            background: var(--white);
+            padding: 6px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #dee9f2;
+            font-size: 0.95rem;
+        }
+
+        .service-tag span i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .service-tag .badge-loc {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .service-tag .badge-loc i {
+            color: var(--gold);
+        }
+
+        /* ============================================
+           BOOKING FORM WITH CALENDAR
+           ============================================ */
+        .booking-form-wrapper {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .form-group label .required {
+            color: var(--red-burkina);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e8e1d9;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-cream);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 75, 106, 0.12);
+            background: var(--white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .form-check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 28px rgba(26, 75, 106, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(26, 75, 106, 0.4);
+        }
+
+        /* ============================================
+           CALENDRIER DYNAMIQUE
+           ============================================ */
+        .calendar-wrapper {
+            background: var(--bg-cream);
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid #e8e1d9;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-header h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 12px;
+        }
+
+        .calendar-nav button {
+            background: var(--white);
+            border: 2px solid #e8e1d9;
+            border-radius: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .calendar-nav button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .calendar-grid .day-name {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            padding: 8px 0;
+        }
+
+        .calendar-grid .day {
+            text-align: center;
+            padding: 12px 4px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 2px solid transparent;
+            background: var(--white);
+        }
+
+        .calendar-grid .day:hover:not(.disabled):not(.selected) {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .calendar-grid .day.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(26, 75, 106, 0.3);
+        }
+
+        .calendar-grid .day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background: #f5f2ef;
+        }
+
+        .calendar-grid .day.today {
+            border-color: var(--gold);
+            position: relative;
+        }
+
+        .calendar-grid .day.today::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .calendar-grid .day.available {
+            background: #e8f5e9;
+            border-color: var(--green-burkina);
+        }
+
+        .calendar-grid .day.available:hover {
+            background: var(--green-burkina);
+            color: #fff;
+        }
+
+        .selected-date-display {
+            text-align: center;
+            margin-top: 16px;
+            padding: 12px;
+            background: var(--white);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .selected-date-display i {
+            margin-right: 8px;
+        }
+
+        /* ============================================
+           INFO BAND
+           ============================================ */
+        .info-band {
+            background: var(--primary-light);
+            border-radius: 32px;
+            padding: 20px 28px;
+            margin: 28px 0 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 24px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .info-band i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .info-band p {
+            font-weight: 400;
+        }
+
+        .info-band strong {
+            font-weight: 700;
+        }
+
+        /* ============================================
+           TESTIMONIALS
+           ============================================ */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #f0ebe5;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .testimonial-card .stars {
+            color: var(--yellow-burkina);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-dark);
+            font-size: 0.98rem;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            margin-top: 14px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .testimonial-card .author .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* ============================================
+           ZONE & HOURS
+           ============================================ */
+        .zone-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 36px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--primary);
+            position: relative;
+        }
+
+        .zone-box .zone-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .zone-box h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .zone-box p {
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 4px auto;
+        }
+
+        .zone-box .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 40px;
+            max-width: 400px;
+            margin: 16px auto 0;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .zone-box .hours-grid span {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dashed #f0ebe5;
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: linear-gradient(145deg, var(--primary-dark), #0a2a3f);
+            border-radius: 40px;
+            padding: 60px 40px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-section h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            color: #d6cfc7;
+            max-width: 500px;
+            margin: 12px auto 32px;
+            font-size: 1.1rem;
+        }
+
+        .cta-section .btn-primary {
+            background: var(--gold);
+            box-shadow: 0 8px 28px rgba(212, 168, 67, 0.4);
+        }
+
+        .cta-section .btn-primary:hover {
+            background: #c49630;
+            box-shadow: 0 14px 36px rgba(212, 168, 67, 0.5);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--secondary);
+            color: #d6cfc7;
+            padding: 50px 0 24px;
+            border-radius: 40px 40px 0 0;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-grid h4 {
+            color: #fff;
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+        }
+
+        .footer-grid a {
+            display: block;
+            margin-bottom: 6px;
+            transition: var(--transition);
+            color: #b0a89e;
+        }
+
+        .footer-grid a:hover {
+            color: #fff;
+            padding-left: 4px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            font-size: 1.4rem;
+            margin-top: 12px;
+        }
+
+        .footer-social a {
+            color: #b0a89e;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #3d3831;
+            font-size: 0.9rem;
+            color: #7a7267;
+        }
+
+        /* ============================================
+           TOAST
+           ============================================ */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 28px;
+            background: var(--secondary);
+            color: #fff;
+            padding: 18px 28px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-hover);
+            transform: translateY(120px);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 999;
+            max-width: 360px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid var(--green-burkina);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            font-size: 1.6rem;
+            color: var(--green-burkina);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 2.4rem; }
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero h1 { font-size: 2rem; }
+            .hero p { margin-left: auto; margin-right: auto; }
+            .hero-features { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-image .floating-badge { display: none; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .form-row-3 { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                padding: 16px 0;
+                border-top: 1px solid #f0ebe5;
+                margin-top: 10px;
+            }
+            nav.open { display: flex; }
+            nav a { width: 100%; text-align: center; padding: 8px 0; }
+            .btn-nav-cta { width: 100%; text-align: center; }
+            .hero h1 { font-size: 1.8rem; }
+            .properties-grid { grid-template-columns: 1fr; }
+            .pricing-wrapper { padding: 30px 20px; }
+            .booking-form-wrapper { padding: 30px 20px; }
+            .form-row-3 { grid-template-columns: 1fr; }
+            .zone-box .hours-grid { grid-template-columns: 1fr; }
+            .cta-section { padding: 40px 24px; }
+            .cta-section h2 { font-size: 1.8rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-social { justify-content: center; }
+            .section-title { font-size: 1.8rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .stat-item h3 { font-size: 1.6rem; }
+            .calendar-grid .day { padding: 8px 2px; font-size: 0.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.5rem; }
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary { width: 100%; justify-content: center; }
+            .container { padding: 0 16px; }
+            .section { padding: 40px 0; }
+            .whatsapp-float { bottom: 16px; right: 16px; }
+            .whatsapp-icon-btn { width: 56px; height: 56px; font-size: 28px; }
+            .whatsapp-bubble { max-width: 200px; font-size: 0.8rem; padding: 10px 14px; }
+            .toast { bottom: 80px; right: 16px; left: 16px; max-width: none; font-size: 0.9rem; }
+            .calendar-grid .day { padding: 6px 2px; font-size: 0.7rem; }
+            .calendar-header h4 { font-size: 0.95rem; }
+            .calendar-nav button { padding: 4px 10px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== WHATSAPP FLOTTANT AVEC RENSEIGNEMENTS ===== -->
+    <div class="whatsapp-float">
+        <div class="whatsapp-bubble">
+            <strong><i class="fab fa-whatsapp"></i> WhatsApp</strong>
+            <span>📞 +226 74 73 11 32</span><br />
+            <span>✉️ adamasoulama017@gmail.com</span>
+            <div class="small-note">Réponse rapide · 8h – 20h</div>
+        </div>
+        <a href="https://wa.me/22674731132?text=Bonjour%20Agence%20Banfora%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20biens%20immobiliers."
+           class="whatsapp-icon-btn"
+           target="_blank"
+           aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong>Demande envoyée !</strong>
+            <p style="margin:0;font-size:0.85rem;color:#d6cfc7;">Nous vous contacterons sous 24h.</p>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                Agence<span>Banfora</span>
+                <span class="flag-dots">
+                    <span class="dot-red"></span>
+                    <span class="dot-yellow"></span>
+                    <span class="dot-green"></span>
+                </span>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav id="mainNav">
+                <a href="#biens">Nos biens</a>
+                <a href="#services">Services</a>
+                <a href="#reserver">Réserver</a>
+                <a href="#avis">Avis</a>
+                <a href="#zone">Zone</a>
+                <a href="#contact" class="btn-nav-cta">
+                    <i class="fas fa-phone" style="margin-right:6px;"></i> Contact
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="accueil">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <i class="fas fa-star" style="margin-right:4px;"></i> N°1 à Banfora
+                </div>
+                <h1>
+                    Location & Vente<br />
+                    <span class="highlight">Votre projet immobilier</span> à Banfora
+                </h1>
+                <p>
+                    Agence immobilière de confiance à Banfora. Nous vous accompagnons
+                    dans la location de maisons et la vente de parcelles.
+                </p>
+                <ul class="hero-features">
+                    <li><i class="fas fa-check-circle"></i> Location de maisons</li>
+                    <li><i class="fas fa-check-circle"></i> Vente de parcelles</li>
+                    <li><i class="fas fa-check-circle"></i> Visites gratuites</li>
+                    <li><i class="fas fa-check-circle"></i> Accompagnement juridique</li>
+                </ul>
+                <div class="hero-buttons">
+                    <a href="#reserver" class="btn-primary">
+                        <i class="fas fa-calendar-plus"></i> Prendre RDV
+                    </a>
+                    <a href="https://wa.me/22674731132?text=Bonjour%20Agence%20Banfora%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20biens%20immobiliers."
+                       target="_blank"
+                       class="btn-secondary">
+                        <i class="fab fa-whatsapp" style="color:#25d366;"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=450&fit=crop&crop=center&q=80"
+                     alt="Agence immobilière Banfora"
+                     loading="lazy" />
+                <div class="floating-badge">
+                    <i class="fas fa-trophy"></i>
+                    <span>+120 clients satisfaits</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>120+</h3>
+                    <p>Clients satisfaits</p>
+                </div>
+                <div class="stat-item">
+                    <h3>97%</h3>
+                    <p>Taux de satisfaction</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Biens disponibles</p>
+                </div>
+                <div class="stat-item">
+                    <h3>4.8 ★</h3>
+                    <p>Note moyenne</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NOS BIENS ===== -->
+    <section class="section" id="biens">
+        <div class="container">
+            <h2 class="section-title">Nos <span class="highlight">biens</span></h2>
+            <p class="section-sub">Découvrez notre sélection de maisons à louer et de parcelles à vendre à Banfora.</p>
+
+            <div class="service-tag">
+                <span class="badge-loc"><i class="fas fa-house-chimney"></i> Location de maisons</span>
+                <span><i class="fas fa-vector-square"></i> Vente de parcelles</span>
+                <span style="background:transparent;border:none;box-shadow:none;font-weight:400;">
+                    <i class="fas fa-check-circle" style="color:var(--green-burkina);"></i> 10 ans d'expertise
+                </span>
+            </div>
+
+            <div class="properties-grid">
+                <!-- Location -->
+                <div class="property-card">
+                    <div class="icon-big"><i class="fas fa-house-chimney"></i></div>
+                    <h3>Villa Douna</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Quartier Douna, Banfora</div>
+                    <div class="price">450 000 FCFA <small>/ mois</small></div>
+                    <div class="type-badge"><i class="fas fa-key"></i> Location</div>
+                    <a href="#" class="btn-detail">Détails</a>
+                </div>
+
+                <!-- Vente parcelle -->
+                <div class="property-card">
+                    <div class="icon-big"><i class="fas fa-vector-square"></i></div>
+                    <h3>Parcelle Sindou</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Zone Sindou, Banfora</div>
+                    <div class="price">7 200 000 FCFA <small>· 450 m²</small></div>
+                    <div class="type-badge"><i class="fas fa-tag"></i> Vente</div>
+                    <a href="#" class="btn-detail">Détails</a>
+                </div>
+
+                <!-- Location -->
+                <div class="property-card">
+                    <div class="icon-big"><i class="fas fa-house-chimney"></i></div>
+                    <h3>Résidence Koro</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Av. de la Paix, Banfora</div>
+                    <div class="price">320 000 FCFA <small>/ mois</small></div>
+                    <div class="type-badge"><i class="fas fa-key"></i> Location</div>
+                    <a href="#" class="btn-detail">Détails</a>
+                </div>
+
+                <!-- Vente parcelle -->
+                <div class="property-card">
+                    <div class="icon-big"><i class="fas fa-vector-square"></i></div>
+                    <h3>Terrain Sabou</h3>
+                    <div class="location"><i class="fas fa-location-dot"></i> Sabou, Banfora</div>
+                    <div class="price">5 950 000 FCFA <small>· 600 m²</small></div>
+                    <div class="type-badge"><i class="fas fa-tag"></i> Vente</div>
+                    <a href="#" class="btn-detail">Détails</a>
+                </div>
+            </div>
+
+            <div class="info-band">
+                <i class="fas fa-circle-info"></i>
+                <p><strong>Location & vente de parcelles</strong> · Nous vous accompagnons dans tous vos projets immobiliers à Banfora. Contactez-nous pour une visite.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section" id="services" style="background:var(--white);">
+        <div class="container">
+            <h2 class="section-title">Nos <span class="highlight">services</span></h2>
+            <p class="section-sub">Un accompagnement complet pour votre projet immobilier.</p>
+            <div class="properties-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+                <div class="property-card" style="text-align:center;align-items:center;">
+                    <div class="icon-big" style="margin:0 auto 16px;"><i class="fas fa-home"></i></div>
+                    <h3>Location de maisons</h3>
+                    <p style="color:var(--text-muted);font-size:0.95rem;">Maisons meublées ou non, pour particuliers et professionnels.</p>
+                </div>
+                <div class="property-card" style="text-align:center;align-items:center;">
+                    <div class="icon-big" style="margin:0 auto 16px;"><i class="fas fa-vector-square"></i></div>
+                    <h3>Vente de parcelles</h3>
+                    <p style="color:var(--text-muted);font-size:0.95rem;">Terrains viabilisés à Banfora et ses environs.</p>
+                </div>
+                <div class="property-card" style="text-align:center;align-items:center;">
+                    <div class="icon-big" style="margin:0 auto 16px;"><i class="fas fa-gavel"></i></div>
+                    <h3>Conseil juridique</h3>
+                    <p style="color:var(--text-muted);font-size:0.95rem;">Accompagnement dans les démarches administratives et notariales.</p>
+                </div>
+                <div class="property-card" style="text-align:center;align-items:center;">
+                    <div class="icon-big" style="margin:0 auto 16px;"><i class="fas fa-handshake"></i></div>
+                    <h3>Gestion locative</h3>
+                    <p style="color:var(--text-muted);font-size:0.95rem;">Gestion de vos biens en location, suivi des loyers et entretien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RÉSERVATION AVEC CALENDRIER ===== -->
+    <section class="section" id="reserver">
+        <div class="container">
+            <h2 class="section-title">Prenez <span class="highlight">rendez-vous</span></h2>
+            <p class="section-sub">Choisissez une date disponible pour une visite ou un conseil.</p>
+
+            <div class="booking-form-wrapper">
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom complet <span class="required">*</span></label>
+                            <input type="text" id="nom" class="form-control" placeholder="Ex: Mariam Kaboré" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone <span class="required">*</span></label>
+                            <input type="tel" id="telephone" class="form-control" placeholder="Ex: 70 12 34 56" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adresse">Votre localité <span class="required">*</span></label>
+                        <input type="text" id="adresse" class="form-control" placeholder="Ex: Secteur 4, Banfora" required />
+                    </div>
+
+                    <!-- ===== CALENDRIER DYNAMIQUE ===== -->
+                    <div class="form-group">
+                        <label>Choisissez une date <span class="required">*</span></label>
+                        <div class="calendar-wrapper">
+                            <div class="calendar-header">
+                                <h4 id="calendarMonthYear">Janvier 2026</h4>
+                                <div class="calendar-nav">
+                                    <button type="button" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                                    <button type="button" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid">
+                                <!-- Les jours seront générés par JavaScript -->
+                            </div>
+                            <div class="selected-date-display" id="selectedDateDisplay">
+                                <i class="fas fa-calendar-day"></i> Aucune date sélectionnée
+                            </div>
+                        </div>
+                        <input type="hidden" id="selectedDate" name="selectedDate" value="" />
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="service">Type de service <span class="required">*</span></label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Choisissez...</option>
+                                <option value="location">Location de maison</option>
+                                <option value="vente">Vente de parcelle</option>
+                                <option value="conseil">Conseil juridique</option>
+                                <option value="gestion">Gestion locative</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget estimé</label>
+                            <input type="text" id="budget" class="form-control" placeholder="Ex: 50 000 000 FCFA" />
+                        </div>
+                        <div class="form-group">
+                            <label for="heure">Créneau horaire</label>
+                            <select id="heure" class="form-control">
+                                <option value="">Choisissez...</option>
+                                <option value="8-10">8h - 10h</option>
+                                <option value="10-12">10h - 12h</option>
+                                <option value="14-16">14h - 16h</option>
+                                <option value="16-18">16h - 18h</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instructions">Message / instructions</label>
+                        <input type="text" id="instructions" class="form-control" placeholder="Ex: Je souhaite visiter la villa Douna" />
+                    </div>
+
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="acceptTerms" required />
+                            <label for="acceptTerms" style="font-weight:400;font-size:0.92rem;color:var(--text-muted);">
+                                J'accepte que mes coordonnées soient utilisées pour la gestion de ma demande.
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AVIS ===== -->
+    <section class="section" id="avis" style="background:var(--white);">
+        <div class="container">
+            <h2 class="section-title">Ils nous <span class="highlight">font confiance</span></h2>
+            <p class="section-sub">Des avis authentiques de clients à Banfora.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Agence très professionnelle. Ils m'ont aidé à trouver la maison parfaite pour ma famille à Banfora."</p>
+                    <div class="author">
+                        <span class="avatar">MK</span>
+                        <span>Mariam K., Secteur 2</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"J'ai acheté une parcelle grâce à eux. Accompagnement juridique et transparence totale."</p>
+                    <div class="author">
+                        <span class="avatar">IS</span>
+                        <span>Issa S., Secteur 4</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p>"Service de location au top. Réactivité et disponibilité. Je recommande vivement."</p>
+                    <div class="author">
+                        <span class="avatar">AZ</span>
+                        <span>Aïcha Z., Dar-es-Salam</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Une équipe compétente qui connaît bien le marché immobilier de Banfora. Un vrai plaisir."</p>
+                    <div class="author">
+                        <span class="avatar">DT</span>
+                        <span>David T., Soumousso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ZONE ===== -->
+    <section class="section" id="zone">
+        <div class="container">
+            <div class="zone-box">
+                <div class="zone-icon"><i class="fas fa-map-pin"></i></div>
+                <h3>📍 Zone d'intervention</h3>
+                <p>
+                    <strong>Banfora</strong> et ses environs : Secteur 1, 2, 3, 4, Dar-es-Salam,
+                    Soumousso, et les zones périphériques.
+                </p>
+                <div class="hours-grid">
+                    <span><strong>Lundi - Samedi</strong> <span>8h - 18h</span></span>
+                    <span><strong>Dimanche</strong> <span>Fermé</span></span>
+                    <span><strong>Visites</strong> <span>Sur RDV</span></span>
+                    <span><strong>Urgence</strong> <span>+226 74 73 11 32</span></span>
+                </div>
+                <p style="margin-top:16px;font-size:0.95rem;">
+                    <i class="fas fa-clock" style="color:var(--primary);"></i>
+                    Nous nous adaptons à vos horaires. Contactez-nous pour un créneau personnalisé.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA FINAL ===== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="cta-section">
+                <h2>Prêt à <span style="color:var(--gold);">réaliser</span> votre projet ?</h2>
+                <p>Contactez-nous dès maintenant pour une visite ou un conseil personnalisé.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+                    <a href="#reserver" class="btn-primary" style="background:var(--gold);box-shadow:0 8px 28px rgba(212,168,67,0.4);">
+                        <i class="fas fa-calendar-plus"></i> Prendre RDV
+                    </a>
+                    <a href="https://wa.me/22674731132?text=Bonjour%20Agence%20Banfora%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20vos%20biens%20immobiliers."
+                       target="_blank"
+                       class="btn-secondary" style="background:transparent;border-color:rgba(255,255,255,0.3);color:#fff;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="color:#fff;margin-bottom:12px;">
+                        <i class="fas fa-building" style="color:var(--primary);"></i>
+                        Agence<span style="color:var(--primary);">Banfora</span>
+                        <span class="flag-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </span>
+                    </div>
+                    <p style="max-width:280px;font-size:0.95rem;">
+                        Agence immobilière de confiance à Banfora.
+                        Location de maisons et vente de parcelles.
+                    </p>
+                </div>
+                <div>
+                    <h4>Navigation</h4>
+                    <a href="#biens">Nos biens</a>
+                    <a href="#services">Services</a>
+                    <a href="#reserver">Réserver</a>
+                    <a href="#avis">Avis</a>
+                    <a href="#zone">Zone</a>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <a href="tel:+22674731132"><i class="fas fa-phone" style="margin-right:8px;width:18px;"></i> +226 74 73 11 32</a>
+                    <a href="https://wa.me/22674731132" target="_blank"><i class="fab fa-whatsapp" style="margin-right:8px;width:18px;"></i> WhatsApp</a>
+                    <a href="mailto:adamasoulama017@gmail.com"><i class="fas fa-envelope" style="margin-right:8px;width:18px;"></i> adamasoulama017</a>
+                </div>
+                <div>
+                    <h4>Suivez-nous</h4>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <p style="margin-top:14px;font-size:0.85rem;color:#7a7267;">
+                        <i class="fas fa-shield-alt" style="margin-right:4px;"></i>
+                        Confiance et transparence
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Agence Banfora — Tous droits réservés.
+                <span style="display:inline-block;margin-left:12px;">
+                    <i class="fas fa-heart" style="color:var(--red-burkina);"></i>
+                    Made with pride in Burkina Faso
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+        JAVASCRIPT
+        ============================================ -->
+    <script>
+        // ============================================
+        // CALENDRIER DYNAMIQUE
+        // ============================================
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let selectedDate = null;
+
+        function getAvailableDays(year, month) {
+            const available = [];
+            const today = new Date();
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+
+            for (let d = 1; d <= lastDay.getDate(); d++) {
+                const date = new Date(year, month, d);
+                const dayOfWeek = date.getDay();
+                const minDate = new Date(today);
+                minDate.setDate(today.getDate() + 2);
+                if (dayOfWeek !== 0 && date >= minDate) {
+                    available.push(d);
+                }
+            }
+            return available;
+        }
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthYear = document.getElementById('calendarMonthYear');
+            const selectedDisplay = document.getElementById('selectedDateDisplay');
+
+            const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+                'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'
+            ];
+
+            monthYear.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            const availableDays = getAvailableDays(currentYear, currentMonth);
+
+            let html = '';
+
+            const dayNames = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+            for (let i = 0; i < 7; i++) {
+                html += `<div class="day-name">${dayNames[i]}</div>`;
+            }
+
+            let startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+
+            for (let i = 0; i < startOffset; i++) {
+                html += `<div class="day" style="background:transparent;cursor:default;"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(currentYear, currentMonth, d);
+                const isToday = dateObj.toDateString() === today.toDateString();
+                const isAvailable = availableDays.includes(d);
+                const isSelected = selectedDate === `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const isPast = dateObj < new Date(today.setHours(0, 0, 0, 0));
+
+                let classes = 'day';
+
+                if (isToday && isAvailable) classes += ' today';
+                if (isAvailable && !isPast) classes += ' available';
+                if (!isAvailable || isPast) classes += ' disabled';
+                if (isSelected) classes += ' selected';
+
+                const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+
+                html += `<div class="${classes}" data-date="${dateStr}" data-day="${d}">${d}</div>`;
+            }
+
+            grid.innerHTML = html;
+
+            if (selectedDate) {
+                const [y, m, d] = selectedDate.split('-').map(Number);
+                const dateObj = new Date(y, m - 1, d);
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                selectedDisplay.innerHTML = `<i class="fas fa-calendar-check"></i> Date sélectionnée : ${dateObj.toLocaleDateString('fr-FR', options)}`;
+                document.getElementById('selectedDate').value = selectedDate;
+            } else {
+                selectedDisplay.innerHTML = `<i class="fas fa-calendar-day"></i> Aucune date sélectionnée`;
+            }
+
+            document.querySelectorAll('.day.available:not(.disabled)').forEach(el => {
+                el.addEventListener('click', function() {
+                    const dateStr = this.dataset.date;
+                    if (dateStr) {
+                        document.querySelectorAll('.day.selected').forEach(d => d.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedDate = dateStr;
+                        renderCalendar();
+                    }
+                });
+            });
+        }
+
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            if (currentMonth === 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else {
+                currentMonth--;
+            }
+            renderCalendar();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            if (currentMonth === 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else {
+                currentMonth++;
+            }
+            renderCalendar();
+        });
+
+        renderCalendar();
+
+        // ============================================
+        // MENU MOBILE
+        // ============================================
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+            const icon = menuToggle.querySelector('i');
+            if (mainNav.classList.contains('open')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('open');
+                menuToggle.querySelector('i').className = 'fas fa-bars';
+            });
+        });
+
+        // ============================================
+        // HEADER SCROLL
+        // ============================================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // FORMULAIRE
+        // ============================================
+        const form = document.getElementById('bookingForm');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nom = document.getElementById('nom').value.trim();
+            const telephone = document.getElementById('telephone').value.trim();
+            const adresse = document.getElementById('adresse').value.trim();
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('selectedDate').value;
+
+            if (!nom || !telephone || !adresse || !service || !date) {
+                alert('Veuillez remplir tous les champs obligatoires (*) et sélectionner une date.');
+                return;
+            }
+
+            const serviceLabels = {
+                'location': 'Location de maison',
+                'vente': 'Vente de parcelle',
+                'conseil': 'Conseil juridique',
+                'gestion': 'Gestion locative'
+            };
+
+            const budget = document.getElementById('budget').value || 'Non précisé';
+            const heure = document.getElementById('heure').value || 'Non précisé';
+            const instructions = document.getElementById('instructions').value || 'Aucune';
+
+            const [y, m, d] = date.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const dateFormatted = dateObj.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            const message =
+                `Bonjour Agence Banfora, je souhaite prendre rendez-vous :%0A%0A` +
+                `👤 Nom : ${nom}%0A` +
+                `📞 Téléphone : ${telephone}%0A` +
+                `📍 Localité : ${adresse}%0A` +
+                `🏷️ Service : ${serviceLabels[service] || service}%0A` +
+                `💰 Budget : ${budget}%0A` +
+                `📅 Date : ${dateFormatted}%0A` +
+                `🕐 Créneau : ${heure}%0A` +
+                `📝 Instructions : ${instructions}%0A%0A` +
+                `Merci de me confirmer la disponibilité.`;
+
+            const whatsappUrl = `https://wa.me/22674731132?text=${message}`;
+
+            window.open(whatsappUrl, '_blank');
+
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+
+            form.reset();
+            selectedDate = null;
+            document.getElementById('selectedDate').value = '';
+            renderCalendar();
+        });
+
+        // ============================================
+        // SCROLL SMOOTH
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "#reserver") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        console.log('🏠 Agence Banfora — Site immobilier avec calendrier dynamique chargé !');
+        console.log('📞 WhatsApp: 22674731132');
+    </script>
+
+</body>
+</html>
